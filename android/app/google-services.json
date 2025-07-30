@@ -1,0 +1,76 @@
+{
+  "project_info": {
+    "project_number": "791172145801",
+    "project_id": "open-book-6aeba",
+    "storage_bucket": "open-book-6aeba.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:791172145801:android:55ff91275e11afd0969c58",
+        "android_client_info": {
+          "package_name": "com.example.open_book"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "791172145801-abmele1dvmjrpfei24kvodfhoij8kng7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.open_book",
+            "certificate_hash": "56931c3a1d7a3cb4ec722558aaa10486965d2ff3"
+          }
+        },
+        {
+          "client_id": "791172145801-k4n0f4po54aqbofphi0a400aj70jemev.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAfr0c62oA24u0Rr-uNtFUl2OaYwJ3v3pE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "791172145801-k4n0f4po54aqbofphi0a400aj70jemev.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:791172145801:android:c92a1ff337a862ec969c58",
+        "android_client_info": {
+          "package_name": "com.example.open_book_fixed"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "791172145801-k4n0f4po54aqbofphi0a400aj70jemev.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAfr0c62oA24u0Rr-uNtFUl2OaYwJ3v3pE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "791172145801-k4n0f4po54aqbofphi0a400aj70jemev.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
