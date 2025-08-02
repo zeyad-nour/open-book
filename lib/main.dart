@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:open_book_fixed/Main-Pages/Login.dart';
@@ -22,8 +23,15 @@ class MyApp extends StatelessWidget {
         fontFamily: "Inter",
         appBarTheme: AppBarTheme(elevation: 20),
         scaffoldBackgroundColor: Color(0xFFF5F5F5),
+        drawerTheme: DrawerThemeData(
+          scrimColor: Colors.deepPurple.withOpacity(0.2),
+
+          surfaceTintColor: Colors.white,
+        ),
       ),
-      home: SplashScreen(),
+      home: FirebaseAuth.instance.currentUser != null
+          ? SplashScreen()
+          : Loging(),
       routes: {
         "Login": (context) => Loging(),
         "homepage": (context) => Homepage(),

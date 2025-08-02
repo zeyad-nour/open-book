@@ -3,7 +3,8 @@ import 'package:open_book_fixed/customwidget/data.dart';
 
 class Likedpage extends StatefulWidget {
   final bool DarkMode;
-  final List<StoryData> BookThatLikedit;
+  final List<BookModel> BookThatLikedit;
+
   const Likedpage({
     super.key,
     required this.DarkMode,
@@ -18,46 +19,50 @@ class _LikedpageState extends State<Likedpage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: widget.DarkMode == false ? Colors.white : Colors.black,
+      backgroundColor: widget.DarkMode ? Colors.black : Colors.white,
       appBar: AppBar(
         leading: IconButton(
-          onPressed: () {
-            Navigator.of(context).pop();
-          },
+          onPressed: () => Navigator.of(context).pop(),
           icon: Icon(
             Icons.arrow_back,
-            color: widget.DarkMode == false ? Colors.black : Colors.white,
+            color: widget.DarkMode ? Colors.white : Colors.black,
           ),
         ),
         title: Text(
           "Open Book",
           style: TextStyle(
             fontWeight: FontWeight.w900,
-            color: widget.DarkMode == false ? Colors.black : Colors.white,
+            color: widget.DarkMode ? Colors.white : Colors.black,
           ),
         ),
         centerTitle: true,
         elevation: 20,
-        shadowColor: widget.DarkMode == false ? Colors.black : Colors.green,
-        backgroundColor: widget.DarkMode == false
-            ? Colors.grey[350]
+        shadowColor: widget.DarkMode
+            ? Colors.deepPurple.withOpacity(0.9)
             : Colors.black,
+        backgroundColor: widget.DarkMode ? Colors.black : Colors.grey[350],
       ),
       body: Padding(
         padding: const EdgeInsets.all(12.0),
         child: widget.BookThatLikedit.isEmpty
             ? Center(
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    SizedBox(height: 300),
+                    Icon(
+                      Icons.bookmark_border,
+                      size: 80,
+                      color: widget.DarkMode ? Colors.green : Colors.grey,
+                    ),
+                    SizedBox(height: 20),
                     Text(
-                      "Liked page is Empty ",
+                      "Liked page is Empty",
                       style: TextStyle(
                         fontWeight: FontWeight.w900,
-                        fontSize: 35,
-                        color: widget.DarkMode == false
-                            ? Colors.grey
-                            : const Color.fromARGB(255, 0, 146, 5),
+                        fontSize: 28,
+                        color: widget.DarkMode
+                            ? Color.fromARGB(255, 0, 146, 5)
+                            : Colors.grey,
                       ),
                     ),
                   ],
@@ -68,17 +73,18 @@ class _LikedpageState extends State<Likedpage> {
                   crossAxisCount: 2,
                   mainAxisSpacing: 25,
                   crossAxisSpacing: 20,
+                  childAspectRatio: 0.7,
                 ),
-
                 itemCount: widget.BookThatLikedit.length,
                 itemBuilder: (context, index) {
+                  final book = widget.BookThatLikedit[index];
                   return InkWell(
                     onTap: () {},
                     child: Container(
                       decoration: BoxDecoration(
-                        color: widget.DarkMode == false
-                            ? Colors.white
-                            : const Color.fromARGB(255, 0, 85, 3),
+                        color: widget.DarkMode
+                            ? Colors.white.withOpacity(0.5)
+                            : Colors.white,
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(
@@ -96,30 +102,43 @@ class _LikedpageState extends State<Likedpage> {
                               borderRadius: BorderRadius.vertical(
                                 top: Radius.circular(12),
                               ),
-                              child: Image.asset(
-                                "${widget.BookThatLikedit[index].Imageconver}",
+                              child: Image.network(
+                                book.thumbnail,
                                 fit: BoxFit.cover,
-                                width: double.infinity,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    const Icon(Icons.broken_image),
                               ),
                             ),
                           ),
                           Card(
-                            color: widget.DarkMode == false
-                                ? Colors.grey[200]
-                                : const Color.fromARGB(255, 0, 99, 3),
+                            margin: EdgeInsets.zero,
+                            color: widget.DarkMode
+                                ? Colors.deepPurple.withOpacity(0.5)
+                                : Colors.grey[200],
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.vertical(
+                                bottom: Radius.circular(12),
+                              ),
+                            ),
                             child: ListTile(
                               title: Text(
-                                "${widget.BookThatLikedit[index].nameStory}",
-                                style: TextStyle(fontWeight: FontWeight.w900),
+                                book.title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w900,
+                                  color: widget.DarkMode
+                                      ? Colors.white
+                                      : Colors.black,
+                                ),
                               ),
-
                               trailing: IconButton(
                                 onPressed: () {},
                                 icon: Icon(
                                   Icons.download_rounded,
-                                  color: widget.DarkMode == false
-                                      ? Colors.grey[600]
-                                      : Colors.white,
+                                  color: widget.DarkMode
+                                      ? Colors.white
+                                      : Colors.grey[600],
                                 ),
                               ),
                             ),

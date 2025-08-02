@@ -68,7 +68,7 @@ class _SplashScreenState extends State<SplashScreen>
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.menu_book_rounded, size: 150, color: Colors.green),
+            Icon(Icons.menu_book_rounded, size: 150, color: Colors.deepPurple),
             const SizedBox(height: 30),
             AnimatedBuilder(
               animation: _lineAnimation,
@@ -79,9 +79,38 @@ class _SplashScreenState extends State<SplashScreen>
                       0.8 *
                       _lineAnimation.value,
                   height: 5,
-                  color: Colors.white,
+                  color: Colors.deepPurple,
                 );
               },
+            ),
+
+            SizedBox(height: 40),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  "Open",
+                  style: TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 35,
+                    color: Colors.deepPurple,
+                  ),
+                ),
+                Icon(
+                  Icons.menu_book_rounded,
+                  size: 50,
+                  color: Colors.deepPurple,
+                ),
+                Text(
+                  "Book",
+                  style: TextStyle(
+                    fontWeight: FontWeight.w900,
+                    fontSize: 35,
+                    color: Colors.white,
+                  ),
+                ),
+              ],
             ),
           ],
         ),

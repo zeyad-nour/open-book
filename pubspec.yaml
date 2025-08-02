@@ -45,6 +45,8 @@ dependencies:
   dio: ^5.8.0+1
   flutter_spinkit: ^5.2.1
   google_sign_in: ^6.1.5
+  webview_flutter: ^4.13.0
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_test:
@@ -72,16 +74,7 @@ flutter:
   assets:
     - images/G.jpg
     - images/R1.png
-    - images/tim-alex.jpg
-    - images/CoverBook.jpg
-    - images/bookcaver/amrecanastory.png
-    - images/bookcaver/burmesedays.png
-    - images/bookcaver/CYRANODEBERGERAC.png
-    - images/bookcaver/dtlqay1p.png
-    - images/bookcaver/ffptzqb7.png
-    - images/bookcaver/iko3qbml.png
-    - images/bookcaver/story2.png
-    - images/bookcaver/story3.png
+  
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

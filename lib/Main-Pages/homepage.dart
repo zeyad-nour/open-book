@@ -1,9 +1,12 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:open_book_fixed/Main-Pages/BookReadpage.dart';
 import 'package:open_book_fixed/Main-Pages/Likedpage.dart';
 import 'package:open_book_fixed/Main-Pages/Login.dart';
 import 'package:open_book_fixed/customwidget/data.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-// import 'package:open_book_fixed/login/loging.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});
@@ -14,310 +17,301 @@ class Homepage extends StatefulWidget {
 
 class _HomepageState extends State<Homepage> {
   String email = "";
+  List<BookModel> Books = [];
+  List<BookModel> likedBooks = [];
+  final BookService bookService = BookService();
   bool DarkMode = false;
   @override
   void initState() {
     super.initState();
     loadEmail();
+    loadBooks();
   }
 
   Future<void> loadEmail() async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    SharedPreferences prefs = await SharedPreferences.getInstance();
     setState(() {
-      email = prefs.getString("user_email") ?? "No email found";
+      email = prefs.getString('email') ?? "";
     });
   }
 
-  Future<void> logout() async {
-    final SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.remove("user_email");
-
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (context) => const Loging()),
-    );
+  Future<void> loadBooks() async {
+    Books = await bookService.fetchBooks("flutter");
+    setState(() {});
   }
 
-  List<StoryData> Books = [
-    StoryData(
-      Imageconver: "images/bookcaver/amrecanastory.png",
-      nameStory: "Francis Bacon",
-    ),
-    StoryData(
-      Imageconver: "images/bookcaver/burmesedays.png",
-      nameStory: "Thomas Hobbes",
-    ),
-    StoryData(
-      Imageconver: "images/bookcaver/CYRANODEBERGERAC.png",
-      nameStory: "John Locke",
-    ),
-    StoryData(
-      Imageconver: "images/bookcaver/dtlqay1p.png",
-      nameStory: "George Berkeley",
-    ),
-    StoryData(
-      Imageconver: "images/bookcaver/ffptzqb7.png",
-      nameStory: "David Hume",
-    ),
-    StoryData(
-      Imageconver: "images/bookcaver/iko3qbml.png",
-      nameStory: "G.E. Moore",
-    ),
-    StoryData(
-      Imageconver: "images/bookcaver/story2.png",
-      nameStory: "Roger presrn",
-    ),
-    StoryData(
-      Imageconver: "images/bookcaver/story3.png",
-      nameStory: "Mary Midgley",
-    ),
-  ];
-  List<StoryData> BookLiked = [];
+  void toggleLike(BookModel book) {
+    setState(() {
+      if (likedBooks.contains(book)) {
+        likedBooks.remove(book);
+      } else {
+        likedBooks.add(book);
+      }
+    });
+  }
+
+  Future<void> _launchPreviewLink(String url, BuildContext context) async {
+    if (!url.startsWith("https://")) {
+      url = url.replaceFirst("http://", "https://");
+    }
+    final Uri uri = Uri.parse(url);
+    print('Trying to launch: $uri');
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Could not launch book preview")),
+      );
+    }
+  }
+
+  bool isLiked(BookModel book) => likedBooks.contains(book);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: Drawer(
-        elevation: 40,
-        shadowColor: DarkMode == false
-            ? Colors.deepPurple
-            : const Color.fromARGB(255, 255, 17, 0),
-        backgroundColor: DarkMode == false ? Colors.blueGrey : Colors.black,
-        child: ListView(
-          padding: EdgeInsets.zero,
+      backgroundColor: DarkMode == false ? Colors.white : Colors.black,
+      appBar: AppBar(
+        centerTitle: true,
+        backgroundColor: DarkMode == false ? Colors.white : Colors.black,
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SizedBox(height: 60),
-
-            Card(
-              color: DarkMode == false
-                  ? Colors.blueGrey[400]
-                  : const Color.fromARGB(255, 0, 102, 3),
-              child: ListTile(
-                title: Text(
-                  email.length > 4
-                      ? 'Hello ${email.substring(0, 8)}...'
-                      : email,
-                  style: TextStyle(color: Colors.white, fontSize: 24),
-                ),
+            Text(
+              "Open",
+              style: TextStyle(
+                fontSize: 30,
+                fontWeight: FontWeight.w900,
+                color: DarkMode == false
+                    ? Colors.deepPurple.withOpacity(1)
+                    : Colors.deepPurple.withOpacity(1),
               ),
             ),
-
-            ListTile(
-              leading: Icon(Icons.home, color: Colors.white, size: 40),
-              title: Text(
-                'Home',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w900,
-                  fontSize: 20,
-                ),
-              ),
-              onTap: () {
-                Navigator.pop(context);
-              },
+            Icon(
+              Icons.menu_book_rounded,
+              color: DarkMode == false ? Colors.black : Colors.white,
+              size: 40,
             ),
-
-            ListTile(
-              leading: Icon(
-                Icons.favorite_border,
-                color: Colors.white,
-                size: 40,
+            Text(
+              "Book",
+              style: TextStyle(
+                fontWeight: FontWeight.w900,
+                color: DarkMode == false ? Colors.black : Colors.white,
               ),
-              title: Text(
-                'Favorite',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w900,
-                  fontSize: 20,
-                ),
-              ),
-              onTap: () {
-                Navigator.pop(context);
-              },
-            ),
-            SizedBox(height: 30),
-            Divider(color: DarkMode == false ? Colors.black : Colors.white),
-            Container(
-              alignment: Alignment.center,
-              width: double.infinity,
-              height: 40,
-              margin: EdgeInsets.symmetric(horizontal: 20),
-              child: Text(
-                "Theam Mode",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w900,
-                  fontSize: 20,
-                ),
-              ),
-            ),
-            Divider(color: DarkMode == false ? Colors.black : Colors.white),
-            SizedBox(height: 30),
-
-            Container(
-              margin: EdgeInsets.symmetric(horizontal: 10),
-              child: SwitchListTile(
-                title: Text(
-                  "Dark Mode",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w900,
-                    fontSize: 28,
-                  ),
-                ),
-
-                activeTrackColor: Colors.green,
-                value: DarkMode,
-                onChanged: (value) {
-                  setState(() {
-                    DarkMode = !DarkMode;
-                    print(DarkMode);
-                  });
-                },
-              ),
-            ),
-            SizedBox(height: 30),
-            ListTile(
-              leading: Icon(Icons.logout, color: Colors.white, size: 40),
-              title: Text(
-                'Logout',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w900,
-                  fontSize: 20,
-                ),
-              ),
-              onTap: logout,
             ),
           ],
         ),
-      ),
-      backgroundColor: DarkMode == false ? Colors.white : Colors.black,
-      appBar: AppBar(
-        elevation: 20,
-        shadowColor: Colors.grey,
-        leading: Builder(
-          builder: (context) => IconButton(
-            onPressed: () {
-              Scaffold.of(context).openDrawer();
-            },
-            icon: Icon(Icons.sort, size: 35, color: Colors.black),
-          ),
-        ),
+
         actions: [
           IconButton(
             onPressed: () {
-              Navigator.of(context).push(
+              Navigator.push(
+                context,
                 MaterialPageRoute(
-                  builder: (context) =>
-                      Likedpage(DarkMode: DarkMode, BookThatLikedit: BookLiked),
+                  builder: (_) =>
+                      Likedpage(DarkMode: true, BookThatLikedit: likedBooks),
                 ),
               );
             },
             icon: Icon(
-              Icons.shopping_cart_checkout_outlined,
-              size: 30,
-              color: Colors.black,
+              Icons.favorite_border,
+
+              color: DarkMode == false
+                  ? Colors.black
+                  : const Color.fromARGB(255, 255, 255, 255).withOpacity(0.9),
+              size: 35,
             ),
           ),
         ],
-        centerTitle: true,
-        title: Container(
-          width: double.infinity,
-          alignment: Alignment.center,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: const [
-              Text("Open Book"),
-              SizedBox(width: 6),
-              Icon(Icons.menu_book_rounded, size: 40),
-            ],
-          ),
-        ),
-        backgroundColor: DarkMode == false
-            ? Colors.grey[350]
-            : const Color.fromARGB(255, 0, 119, 4),
+        shadowColor: Colors.deepPurple.withOpacity(0.5),
+        elevation: 13,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: GridView.builder(
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: 30,
-            mainAxisSpacing: 30,
-            childAspectRatio: 0.7,
-          ),
-          itemCount: Books.length,
-          itemBuilder: (context, index) {
-            return InkWell(
-              onTap: () {},
-              child: Container(
-                decoration: BoxDecoration(
-                  color: DarkMode == false
-                      ? Colors.white
-                      : const Color.fromARGB(255, 0, 85, 3),
-                  borderRadius: BorderRadius.circular(12),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.grey.withOpacity(0.3),
-                      blurRadius: 6,
-                      offset: Offset(2, 4),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Expanded(
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.vertical(
-                          top: Radius.circular(12),
-                        ),
-                        child: Image.asset(
-                          Books[index].Imageconver,
-                          fit: BoxFit.cover,
-                          width: double.infinity,
-                        ),
-                      ),
-                    ),
-                    Card(
-                      color: DarkMode == false
-                          ? Colors.grey[200]
-                          : const Color.fromARGB(255, 0, 99, 3),
-                      child: ListTile(
-                        title: Text(
-                          Books[index].nameStory,
-                          style: TextStyle(fontWeight: FontWeight.w900),
-                        ),
-
-                        trailing: IconButton(
-                          onPressed: () {
-                            setState(() {
-                              if (BookLiked.contains(Books[index])) {
-                                BookLiked.remove(Books[index]);
-                              } else {
-                                BookLiked.add(Books[index]);
-                              }
-                            });
-                          },
-                          icon: Icon(
-                            BookLiked.contains(Books[index])
-                                ? Icons.favorite
-                                : Icons.favorite_border,
-                            color: BookLiked.contains(Books[index])
-                                ? Colors.green
-                                : (DarkMode ? Colors.white : Colors.grey[600]),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+      drawer: Drawer(
+        width: 200,
+        backgroundColor: DarkMode == false ? Colors.white : Colors.black,
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            UserAccountsDrawerHeader(
+              accountName: const Text("Welcome"),
+              accountEmail: Text(email),
+              currentAccountPicture: const CircleAvatar(
+                backgroundColor: Colors.white,
+                child: Icon(Icons.person, size: 42),
+              ),
+            ),
+            ListTile(
+              leading: Icon(
+                Icons.home,
+                size: 30,
+                color: DarkMode == false ? Colors.black : Colors.white,
+              ),
+              title: Text(
+                "Home",
+                style: TextStyle(
+                  fontWeight: FontWeight.w900,
+                  color: DarkMode == false ? Colors.black : Colors.white,
                 ),
               ),
-            );
-          },
+              onTap: () {
+                Navigator.of(context).pop();
+              },
+            ),
+            ListTile(
+              leading: Icon(
+                Icons.account_balance_sharp,
+                size: 30,
+                color: DarkMode == false ? Colors.black : Colors.white,
+              ),
+              title: Text(
+                "Account",
+                style: TextStyle(
+                  fontWeight: FontWeight.w900,
+                  color: DarkMode == false ? Colors.black : Colors.white,
+                ),
+              ),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (context) => Likedpage(
+                      DarkMode: DarkMode,
+                      BookThatLikedit: likedBooks,
+                    ),
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              leading: Icon(
+                Icons.search,
+                size: 30,
+                color: DarkMode == false ? Colors.black : Colors.white,
+              ),
+              title: Text(
+                "Search",
+                style: TextStyle(
+                  fontWeight: FontWeight.w900,
+                  color: DarkMode == false ? Colors.black : Colors.white,
+                ),
+              ),
+              onTap: () {
+                // Navigator.of(context).pop();
+                print("Search");
+              },
+            ),
+            ListTile(
+              leading: Icon(
+                Icons.logout_outlined,
+                size: 30,
+                color: DarkMode == false ? Colors.black : Colors.white,
+              ),
+              title: Text(
+                "LogOut",
+                style: TextStyle(
+                  fontWeight: FontWeight.w900,
+                  color: DarkMode == false ? Colors.black : Colors.white,
+                ),
+              ),
+              onTap: () async {
+                await FirebaseAuth.instance.signOut();
+                Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(builder: (context) => Loging()),
+                  (route) => false,
+                );
+              },
+            ),
+            SwitchListTile(
+              value: DarkMode,
+              onChanged: (val) {
+                setState(() {
+                  DarkMode = !DarkMode;
+                });
+              },
+              title: Text(
+                "Dark Mode",
+                style: TextStyle(
+                  fontWeight: FontWeight.w900,
+                  color: DarkMode == false ? Colors.black : Colors.white,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
+      body: Books.isEmpty
+          ? const Center(child: CircularProgressIndicator())
+          : GridView.builder(
+              padding: const EdgeInsets.all(10),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 2 / 3,
+              ),
+              itemCount: Books.length,
+              itemBuilder: (context, index) {
+                final book = Books[index];
+                return GestureDetector(
+                  onTap: () => _launchPreviewLink(book.previewLink, context),
+                  child: Card(
+                    elevation: 3,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    color: DarkMode == false
+                        ? Colors.white
+                        : Colors.deepPurple.withOpacity(0.5),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(
+                          child: ClipRRect(
+                            borderRadius: const BorderRadius.vertical(
+                              top: Radius.circular(12),
+                            ),
+                            child: Image.network(
+                              book.thumbnail,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  book.title,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: DarkMode == false
+                                        ? Colors.black
+                                        : Colors.white,
+                                  ),
+                                ),
+                              ),
+                              IconButton(
+                                icon: Icon(
+                                  Icons.favorite,
+                                  color: isLiked(book)
+                                      ? Colors.red
+                                      : Colors.grey,
+                                ),
+                                onPressed: () => toggleLike(book),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
     );
   }
 }

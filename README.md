@@ -1,34 +1,42 @@
-# 📚 Open Book Flutter App
+# 📚 Open Book - Flutter App
 
-A modern mobile application built with **Flutter**, aiming to provide an elegant and user-friendly reading experience. The app includes core features like user authentication, favorite management, and clean UI components.
+A modern and beautifully animated mobile application built with **Flutter**, designed to offer users a smooth and intuitive reading experience. This project showcases real-world implementation of **Firebase Authentication**, **REST APIs**, and **Animations**, along with light/dark mode support and custom UI components.
 
 ---
 
 ## 🚀 Features
 
-- 🔐 Firebase Authentication
-- 🏠 Home Page with Book Categories
-- ❤️ Add to Favorite & Favorite Page
-- 🌙 Light/Dark Mode Support
-- 📖 Smooth Navigation with Custom Drawer
-- 🖼️ Beautiful Splash Screen Animation
-- 💾 Shared Preferences for Session Management
+- 🔐 **User Authentication** with Firebase
+- 🔄 **API Integration** for dynamic book data
+- 🌙 **Light & Dark Mode** Support
+- ❤️ Add & View **Favorite Books**
+- 🎨 **Custom Animated Splash Screen**
+- 📂 **Drawer Navigation** with multiple sections
+- 💾 **Session Persistence** using Shared Preferences
+- ✨ Smooth **Animations** using Flutter’s animation widgets
 
 ---
 
-## 📸 Screenshots
+## 🖼️ Screenshots
 
-### 🔥 Splash Screen
-<img src="screenshots/SplashScreen.png" width="300"/>
+### 🔥 Splash Screen  
+<img src="screenshots/spalsh.png" width="300"/>
+
+### 🏠 Home (Light Mode)  
+<img src="screenshots/homewithemode.png" width="300"/>
+
+### 🏠 Home (Dark Mode)  
+<img src="screenshots/homeDarkMode.png" width="300"/>
 
 ### 📂 Drawer Menu  
 <img src="screenshots/Drawer.png" width="300"/>
+<img src="screenshots/Drawer22.png" width="300"/>
 
-### 🏠 Home Page  
-<img src="screenshots/home.png" width="300"/>
+### ❤️ Liked Books Page  
+<img src="screenshots/Likedpage.png" width="300"/>
 
-### ❤️ Favorite Page  
-<img src="screenshots/FavoritePage.png" width="300"/>
+### 📚 Book List View  
+<img src="screenshots/home22.png" width="300"/>
 
 ---
 
@@ -36,10 +44,11 @@ A modern mobile application built with **Flutter**, aiming to provide an elegant
 
 - **Flutter** (Dart)
 - **Firebase Authentication**
+- **Dio** for HTTP API requests
 - **Shared Preferences**
-- **Material UI Widgets**
+- **Material Design**
 - **Custom Widgets**
-- **Stateful Widgets**
+- **Flutter Animations**
 
 ---
 
